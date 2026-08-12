@@ -105,6 +105,8 @@ async def main():
                 return await handle_payment_operations(manager, name, arguments)
             elif name.startswith("refund_"):
                 return await handle_refund_operations(manager, name, arguments)
+            elif name.startswith("charge_"):
+                return await handle_payment_operations(manager, name, arguments)
             else:
                 raise ValueError(f"Unknown tool: {name}")
         except stripe.error.StripeError as e:
